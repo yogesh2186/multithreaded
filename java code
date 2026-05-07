@@ -1,0 +1,70 @@
+class ChatUser extends Thread {
+
+    String userName;
+
+    ChatUser(String name) {
+        userName = name;
+    }
+
+    public void run() {
+
+        try {
+
+            for(int i = 1; i <= 5; i++) {
+
+                System.out.println(userName +
+                        " : Sending Message " + i);
+
+                Thread.sleep(1000);
+            }
+
+        }
+
+        catch(InterruptedException e) {
+            System.out.println(userName + " interrupted");
+        }
+
+        System.out.println(userName + " chat ended");
+    }
+}
+
+public class Main {
+
+    public static void main(String args[]) {
+
+        // Creating threads
+        ChatUser user1 = new ChatUser("User1");
+        ChatUser user2 = new ChatUser("User2");
+
+        // Setting priorities
+        user1.setPriority(Thread.MAX_PRIORITY);
+        user2.setPriority(Thread.MIN_PRIORITY);
+
+        System.out.println("Starting Chat Threads...\n");
+
+        // Starting threads
+        user1.start();
+        user2.start();
+
+        // Checking thread status
+        System.out.println("Is User1 alive? " +
+                user1.isAlive());
+
+        System.out.println("Is User2 alive? " +
+                user2.isAlive());
+
+        try {
+
+            // Wait for threads to complete
+            user1.join();
+            user2.join();
+
+        }
+
+        catch(Exception e) {
+            System.out.println(e);
+        }
+
+        System.out.println("\nAll chat threads completed");
+    }
+}
